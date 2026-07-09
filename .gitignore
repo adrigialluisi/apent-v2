@@ -1,0 +1,15 @@
+.DS_Store
+img_env/
+wire/
+docs/
+font_Hanken_Grotesk/
+hero/Hero_index.html
+hero/Couple_with_subtle_water_movement_202605031532.mp4
+*.py
+*.docx
+test_blend.html
+BRAND_COLORS.md
+CLAUDE.md
+HERO_INTEGRATION.md
+WIRE_REFERENCE.md
+PLANO_ALTERACOES_COPY_FINAL.md

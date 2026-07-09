@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apent Holding — Invista bem, viva melhor.</title>
+<meta name="description" content="O ecossistema que integra tecnologia, dados, assessoria e gestão para transformar como você investe.">
+<link rel="icon" href="./favicon.ico">
+<link rel="apple-touch-icon" href="./favicon-180x180.png">
+<link rel="icon" sizes="192x192" href="./favicon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#01429C;--nyhavn:#39C6FE;--amarelo:#F2C538;
+  --salmo:#FFB490;--laranja:#FFA336;--cinza:#F3F3F3;
+  --preto:#182028;--branco:#FFFFFF;
+  --font:'Hanken Grotesk',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--preto);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--nyhavn);width:0%;z-index:1001;transition:width .1s linear}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:2px;left:0;right:0;z-index:1000;
+  padding:0 52px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s ease,backdrop-filter .3s ease;
+}
+nav.scrolled{background:rgba(25,32,40,.96);backdrop-filter:blur(16px)}
+.nav-logo{flex-shrink:0; display: flex; align-items: center;}
+.nav-logo img{height: 24px; width: auto; display: block;}
+.nav-center{display:flex;gap:32px;align-items:center}
+.nav-link{font-size:14px;font-weight:400;color:rgba(255,255,255,.6);transition:color .2s;letter-spacing:.02em;white-space:nowrap}
+.nav-link:hover{color:#fff}
+.nav-cta{
+  background:var(--azul);color:#fff;
+  font-size:13px;font-weight:500;letter-spacing:.03em;
+  padding:10px 22px;border-radius:3px;
+  transition:background .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:#0251bb}
+
+/* ── HERO ── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #182028; /* Placeholder for video */
+}
+
+/* VÍDEO placeholder */
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.78vh;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay Vignette */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(24,32,40,.75), rgba(24,32,40,.6) 35%, rgba(24,32,40,.8) 70%, rgba(24,32,40,.92));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 820px;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nyhavn);
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+}
+
+.hero-h1 {
+  font-size: clamp(42px, 5.5vw, 82px);
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  opacity: 0;
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.5s;
+}
+.hero-h1 em { font-style: normal; color: var(--nyhavn); font-weight: 300; }
+
+.hero-sub {
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 300;
+  color: #f3f3f3;
+  max-width: 560px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s;
+  margin-bottom: 8px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--azul);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 17px 44px;
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 4px 14px 0 rgba(0,0,0,0.2);
+}
+.btn-primary.hero-btn {
+  opacity: 0;
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.9s;
+}
+.btn-primary:hover {
+  background: #0251bb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 68, 162, 0.4);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--azul);
+}
+.btn-white:hover {
+  background: #f3f3f3;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 1.6s;
+}
+.scroll-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+}
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+.scroll-line::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -100%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(57,198,254,0.5), transparent);
+  animation: scrollAnim 2s ease-in-out infinite 2s;
+}
+
+.accent-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 10;
+  background: linear-gradient(90deg, #0044A2 0%, #00C8FF 25%, #FBC200 50%, #FBC200 75%, #FF9E00 100%);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollAnim {
+  0%   { top: -100%; }
+  100% { top: 200%; }
+}
+
+/* ── ORIGEM ── */
+#origem{background:#fff}
+#origem-inner{position:relative;z-index:2;padding:72px 80px 32px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;max-width:1200px;margin:0 auto}
+.sec-eyebrow{font-size:10px;font-weight:500;letter-spacing:.28em;color:var(--azul);margin-bottom:22px;display:block}
+.sec-title{font-size:clamp(30px,3.6vw,46px);font-weight:300;line-height:1.12;letter-spacing:-.03em;color:var(--preto);margin-bottom:20px}
+.sec-body{font-size:17px;font-weight:300;line-height:1.75;color:rgba(25,32,40,.65)}
+.timeline{display:flex;flex-direction:column}
+.tl-item{
+  display:grid;grid-template-columns:44px 1fr;align-items:start;
+  padding:26px 0;border-bottom:1px solid rgba(25,32,40,.07);
+  opacity:0;transform:translateX(14px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.tl-item:last-child{border-bottom:none}
+.tl-item.visible{opacity:1;transform:none}
+.tl-left{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:3px}
+.tl-year-num{font-size:10px;font-weight:500;color:var(--preto);letter-spacing:.05em}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--preto);flex-shrink:0}
+.tl-item.visible .tl-dot{background:var(--azul)}
+.tl-item.now .tl-dot{width:10px;height:10px;background:var(--laranja)}
+.tl-title{font-size:16px;font-weight:500;color:var(--preto);margin-bottom:5px;line-height:1.25}
+.tl-desc{font-size:14px;font-weight:300;color:var(--preto);line-height:1.6}
+
+/* ── FAIXA NÓRDICA ── */
+.nordic-stripe{height:3px;background:linear-gradient(90deg,var(--nyhavn) 0%,var(--amarelo) 33%,var(--salmo) 66%,var(--laranja) 100%)}
+
+/* ── ECOSSISTEMA ── */
+#ecossistema{background:var(--preto);padding:120px 0 0}
+.eco-header{text-align:center;padding:0 56px;margin-bottom:72px}
+.eco-header .sec-eyebrow{color:var(--nyhavn)}
+.eco-header .sec-title{color:#fff}
+.eco-header .sec-body{color:rgba(255,255,255,.45);max-width:500px;margin:12px auto 0}
+
+/* Blocos verticais */
+.eco-blocks {
+  display: flex;
+  flex-direction: column;
+}
+.eco-block {
+  position: relative;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 56px;
+  overflow: hidden;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+.eco-block.tech {
+  background-color: var(--azul);
+  background-image: url('img/Criar_uma_imagem_para_ser_202605031750.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+.eco-block.asses {
+  background-color: var(--laranja);
+  background-image: url('img/apent_invest.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Overlays para escurecer o fundo parallax */
+.eco-block-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.eco-block.tech .eco-block-overlay { background: rgba(0,68,162,0.88); }
+.eco-block.asses .eco-block-overlay { background: rgba(255,158,0,0.88); }
+
+.eco-block-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.eco-block-info { max-width: 500px; }
+.eco-block-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3em; margin-bottom: 20px;
+}
+.eco-block-tag.tech { color: var(--nyhavn); }
+.eco-block-tag.tech .eco-tag-dot { background: var(--nyhavn); }
+.eco-block-tag.asses { color: var(--laranja); }
+.eco-block-tag.asses .eco-tag-dot { background: var(--laranja); }
+.eco-tag-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.eco-block-title { font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.1; color: #fff; margin-bottom: 20px; letter-spacing: -0.03em; }
+.eco-block-desc { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.55); margin-bottom: 40px; }
+.eco-block-link { display: inline-flex; font-size: 14px; font-weight: 500; color: #fff; text-decoration: underline; text-underline-offset: 4px; transition: color 0.3s, transform 0.3s; }
+.eco-block-link:hover { color: rgba(255,255,255,0.7); transform: translateX(4px); }
+
+
+/* Carrossel Base */
+.carousel-viewport {
+  width: auto; margin: -30px; padding: 30px; overflow: hidden; position: relative;
+  -ms-overflow-style: none; scrollbar-width: none;
+  /* Fade suave nas laterais para não cortar os cards bruscamente */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 82%, transparent 100%);
+}
+.carousel-viewport::-webkit-scrollbar { display: none; }
+.carousel-track {
+  display: flex;
+  align-items: stretch; /* Garante que todos os cards tenham a mesma altura */
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform;
+}
+.carousel-card-wrap {
+  flex: 0 0 calc(100% - 100px); min-width: 0; margin-right: 16px;
+  display: flex; /* Para que o eco-glass-card preencha toda a altura */
+}
+.carousel-nav {
+  display: flex; align-items: center; gap: 24px; margin-top: 24px;
+}
+.carousel-dots { display: flex; gap: 8px; }
+.carousel-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2);
+  cursor: pointer; transition: background 0.3s;
+}
+.carousel-dot.active { background: #fff; }
+.carousel-arrows { display: flex; gap: 12px; }
+.carousel-arrow {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+  background: transparent; color: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s;
+}
+.carousel-arrow:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+.carousel-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* Carrossel Espelhado (RTL) */
+.carousel-viewport.mirrored {
+  direction: rtl;
+  /* Espelhar a máscara para o RTL */
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 12%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0%, black 12%, black 82%, transparent 100%);
+}
+.carousel-viewport.mirrored .carousel-card-wrap {
+  direction: ltr;
+  margin-right: 0;
+  margin-left: 16px;
+}
+.carousel-viewport.mirrored .carousel-nav {
+  direction: ltr;
+  justify-content: flex-end;
+}
+
+/* Glassmorphism Premium Cards */
+.eco-glass-card {
+  background: #0044A2; /* Cor sólida da identidade Apent */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-left-color: rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 48px;
+  min-height: 260px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.eco-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.eco-glass-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.4);
+}
+.eco-glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Títulos dos cards: sempre #00C8FF em qualquer bloco */
+.eco-card-brand { font-size: 22px; font-weight: 500; margin-bottom: 12px; color: #00C8FF; }
+.eco-card-brand.tech { color: #00C8FF; }
+.eco-card-brand.asses { color: #00C8FF; }
+
+.eco-card-desc { font-size: 14px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+.eco-card-stats { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.65); }
+.eco-card-stats strong { font-weight: 600; color: #fff; }
+
+/* Apent Investimentos Styles */
+.eco-block.asses .eco-block-info { order: 2; }
+.eco-block.asses .carousel-viewport { order: 1; }
+
+.eco-block.asses .eco-block-title,
+.eco-block.asses .eco-block-desc,
+.eco-block.asses .eco-block-tag {
+  color: #182028 !important;
+}
+.eco-block.asses .eco-tag-dot { background: #182028; }
+
+.eco-block.asses .eco-glass-card { background: #FF9E00; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+.eco-block.asses .eco-glass-card:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.4); }
+/* Textos dos cards Investimentos: escuro sobre fundo laranja */
+.eco-block.asses .eco-card-brand { color: #182028 !important; }
+.eco-block.asses .eco-card-desc { color: #182028 !important; }
+.eco-block.asses .eco-card-stats { color: rgba(24,32,40,0.7) !important; }
+.eco-block.asses .eco-card-stats strong { color: #182028 !important; }
+/* Cores Navegação Apent Investimentos */
+.eco-block.asses .carousel-dot { background: rgba(24,32,40,0.2); }
+.eco-block.asses .carousel-dot.active { background: #182028; }
+.eco-block.asses .carousel-arrow { border-color: rgba(24,32,40,0.25); color: #182028; }
+.eco-block.asses .carousel-arrow:hover { background: rgba(24,32,40,0.1); border-color: rgba(24,32,40,0.5); }
+
+/* ── NÚMEROS ── */
+#numeros{background:var(--azul);padding:52px 56px}
+.num-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.num-divider{width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0;margin:0 4px}
+.num-item{text-align:center;padding:0 28px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.num-item.visible{opacity:1;transform:none}
+.num-val{font-size:clamp(26px,3vw,38px);font-weight:300;letter-spacing:-.03em;color:var(--amarelo);display:block;line-height:1;margin-bottom:5px}
+.num-label{font-size:13px;font-weight:400;color:#ffffff;letter-spacing:.04em;white-space:nowrap}
+
+/* ── SÓCIOS ── */
+#socios { background: #202020; padding: 120px 56px; }
+.socios-header { text-align: center; margin-bottom: 80px; }
+.socios-header .sec-eyebrow { color: #FFB188; }
+.socios-header .sec-title { color: #fff; }
+.socios-header p { color: rgba(255,255,255,0.5); }
+
+.socios-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.socio-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: #202020;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Vinheta: fade largo nas bordas para misturar com o fundo das fotos */
+.socio-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* Fade horizontal nas laterais */
+    linear-gradient(to right,  #202020 0%, transparent 20%, transparent 80%, #202020 100%),
+    /* Fade vertical base */
+    linear-gradient(to bottom, transparent 70%, #202020 100%);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.socio-card:hover::after {
+  opacity: 0.2;
+}
+
+/* Mock initials when no image */
+.socio-mock-initials {
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.1);
+  letter-spacing: -0.03em;
+  z-index: 1;
+}
+
+.socio-img {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  transition: transform 0.5s ease;
+  z-index: 1;
+}
+.socio-card:hover .socio-img {
+  transform: scale(1.02);
+}
+
+.socio-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  opacity: 1;
+}
+
+.socio-card:hover img {
+  transform: scale(1.02);
+  opacity: 0.55;
+}
+
+.socio-info {
+  position: absolute;
+  inset: 0;
+  /* Padding lateral alinhado com a borda da imagem (12.5% do card) */
+  padding: 0 12.5% 28px 12.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Gradiente mais alto — sobreposição suave com a parte inferior da foto */
+  background: linear-gradient(to top, rgba(32,32,32,0.99) 0%, rgba(32,32,32,0.85) 28%, rgba(32,32,32,0.40) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 3; /* Acima da vinheta */
+}
+
+.socio-card:hover .socio-info {
+  opacity: 1;
+}
+
+.socio-name {
+  font-size: 20px; font-weight: 400; color: #fff; margin-bottom: 4px;
+  transform: translateY(15px);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s;
+}
+.socio-cargo {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--nyhavn); text-transform: uppercase; margin-bottom: 12px;
+  transform: translateY(15px);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+}
+.socio-bio {
+  font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.5;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+}
+
+.socio-card:hover .socio-name,
+.socio-card:hover .socio-cargo {
+  transform: translateY(0);
+}
+.socio-card:hover .socio-bio {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Placeholder cards */
+.socio-card.placeholder .socio-info { display: none; }
+.socio-card.placeholder { cursor: default; }
+.socio-card.placeholder:hover img { transform: none; opacity: 0.8; }
+
+/* ── CTA + FOOTER ── */
+#cta-footer{background:var(--preto);position:relative;overflow:hidden}
+.cta-accent{height:3px;background:linear-gradient(90deg,var(--nyhavn),var(--amarelo),var(--salmo),var(--laranja))}
+.cta-deco{position:absolute;right:-80px;top:-120px;width:440px;height:440px;border-radius:50%;border:1px solid rgba(57,198,254,.05);pointer-events:none}
+.cta-deco::before{content:'';position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(242,197,56,.04)}
+.cta-deco-half{position:absolute;left:-60px;bottom:-80px;width:280px;height:140px;border-radius:140px 140px 0 0;border:1px solid rgba(255,163,54,.06);pointer-events:none}
+
+.cta-main{
+  padding:100px 56px 64px;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:2;
+}
+.cta-left .sec-eyebrow{color:var(--nyhavn)}
+.cta-title{font-size:clamp(34px,4.5vw,58px);font-weight:300;line-height:1.05;letter-spacing:-.04em;color:#fff;margin-bottom:16px}
+.cta-title em{font-style:normal;color:var(--nyhavn);font-weight:300}
+.cta-sub{font-size:17px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.45);margin-bottom:44px;max-width:460px}
+.cta-right{display:flex;flex-direction:column;gap:0}
+.cta-proof-item{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:flex-start;gap:14px}
+.cta-proof-item:last-child{border-bottom:none}
+.cta-proof-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.cta-proof-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.55}
+.cta-proof-text strong{font-weight:500;color:rgba(255,255,255,.75)}
+
+.footer-bar{border-top:1px solid rgba(255,255,255,.06);padding:20px 56px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:2}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.2);font-weight:300}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:11px;color:rgba(255,255,255,.2);transition:color .2s;font-weight:300}
+.footer-links a:hover{color:rgba(255,255,255,.5)}
+
+/* Grafismos SVG Bauhaus */
+.svg-onda-tl {
+  position: absolute; top: -30px; left: -50px; width: 300px; opacity: 1; pointer-events: none; z-index: 0;
+  animation: floatEquilibrio 8s ease-in-out infinite alternate;
+}
+.svg-onda-br {
+  position: absolute; bottom: -20px; right: -80px; width: 450px; opacity: 1; pointer-events: none; z-index: 0;
+  animation: floatEquilibrio 9s ease-in-out infinite alternate-reverse;
+}
+
+.svg-sol {
+  position: absolute; right: 0; bottom: 10%; width: 240px; pointer-events: none; z-index: 1;
+  opacity: 0; transform: scale(0.9);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.svg-sol.visible { opacity: 0.15; transform: scale(1); }
+
+.svg-equilibrio {
+  position: absolute; right: 5%; top: 20%; width: 220px; opacity: 0.10;
+  animation: floatEquilibrio 6s ease-in-out infinite; pointer-events: none; z-index: 0;
+}
+@keyframes floatEquilibrio {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.svg-constancia-tr {
+  position: absolute; top: 0; right: -120px; width: 380px; opacity: 0.06; pointer-events: none; z-index: 0;
+  transform: rotate(90deg);
+}
+.svg-constancia-bl {
+  position: absolute; bottom: 0; left: -50px; width: 180px; opacity: 0.06; pointer-events: none; z-index: 0;
+  transform: rotate(90deg);
+}
+
+.svg-cta-sol {
+  position: absolute; bottom: -200px; left: 50%; transform: translateX(-50%); width: 400px; opacity: 0.25; pointer-events: none; z-index: 0;
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .svg-sol { display: none; }
+  .svg-equilibrio { opacity: 0.05; right: -50px; width: 140px; }
+  /* SVGs Bauhaus na seção origem: z-index abaixo do conteúdo */
+  .svg-onda-tl { z-index: 0 !important; opacity: 0.5; }
+  .svg-onda-br { z-index: 0 !important; opacity: 0.5; }
+  .svg-constancia-tr { width: 200px; z-index: 0; }
+  .svg-constancia-bl { width: 90px; z-index: 0; }
+  .svg-cta-sol { width: 250px; bottom: -120px; left: 50%; transform: translateX(-50%); right: auto; top: auto; }
+  #origem-inner{grid-template-columns:1fr;padding:80px 28px;gap:48px; position:relative; z-index:1;}
+  .eco-block-content { grid-template-columns: 1fr; gap: 40px; }
+  .eco-block.asses .eco-block-info { order: 1; }
+  .eco-block.asses .carousel-viewport { order: 2; }
+  .eco-block { padding: 80px 28px; min-height: auto; }
+  #numeros{padding:40px 28px}
+  .num-divider{display:none}
+  .num-item{padding:12px 16px}
+  .socios-grid{grid-template-columns:repeat(3,1fr)}
+  .cta-main{grid-template-columns:1fr;gap:40px;padding:72px 28px 48px}
+  nav{padding:0 24px}
+  .footer-bar{flex-direction:column;padding:20px 28px;text-align:center;gap:10px}
+  .eco-header{padding:0 28px}
+  /* Navegação do carrossel sempre à esquerda no mobile */
+  .carousel-nav { justify-content: flex-start !important; }
+  .carousel-viewport.mirrored .carousel-nav { justify-content: flex-start !important; }
+  /* Carrossel Investimentos no mobile: mesmo comportamento LTR do Tech */
+  .carousel-viewport.mirrored {
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 82%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 82%, transparent 100%);
+  }
+  .carousel-viewport.mirrored .carousel-card-wrap {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+}
+@media(max-width:600px){
+  .socios-grid{grid-template-columns:repeat(3,1fr);gap:2px;}
+  .socio-card { aspect-ratio: 4/5; }
+  .socio-info { padding: 12px; }
+  .socio-bio { display: none; }
+  .nav-center{display:none}
+  .num-inner{flex-direction:column;gap:0}
+  .num-item{padding:14px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+  .num-item:last-child{border-bottom:none}
+  .hero-h1 { font-size: 38px; }
+  .eco-glass-card { padding: 24px; min-height: 220px; }
+  .tl-item{grid-template-columns:40px 1fr;overflow:hidden;}
+  .tl-item > div{min-width:0;overflow:hidden;}
+  /* SVG onda topo: menor mas cores 100% */
+  .svg-onda-tl { width: 140px !important; top: -10px !important; left: -20px !important; opacity: 1 !important; }
+  /* SVG onda base: voltar, z-index 0 para ficar atras do texto */
+  .svg-onda-br { display: block !important; z-index: 0 !important; opacity: 1 !important; }
+}
+
+/* Modal Sócios */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(24,32,40,0.85); backdrop-filter: blur(8px);
+  z-index: 2000; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 24px;
+}
+.modal-backdrop.active { opacity: 1; pointer-events: auto; }
+.modal-card {
+  background: #182028; width: 100%; max-width: 420px; border-radius: 12px;
+  overflow: hidden; position: relative; transform: translateY(20px); transition: transform 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+.modal-backdrop.active .modal-card { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+  background: rgba(0,0,0,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer; z-index: 10; font-size: 20px; line-height: 1; border: none;
+}
+.modal-img {
+  width: 100%; height: 280px; background: #182028;
+  object-fit: cover;
+  object-position: center 15%; /* Prioriza mostrar a cabeça completa */
+  display: block;
+}
+.modal-img-placeholder { font-size: 64px; font-weight: 300; color: rgba(255,255,255,0.1); }
+.modal-content { padding: 32px; }
+.modal-name { font-size: 24px; font-weight: 300; color: #fff; margin-bottom: 4px; }
+.modal-cargo { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--nyhavn); text-transform: uppercase; margin-bottom: 20px; display: inline-block; }
+.modal-bio { font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.7); }
+/* HORIZONTAL TIMELINE */
+.tl-h-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.tl-h-scroll-wrap::-webkit-scrollbar { display: none; }
+.tl-h-track { display: flex; align-items: flex-start; gap: 0; min-width: max-content; }
+.tl-h-item { display: flex; flex-direction: column; align-items: flex-start; flex: 0 0 220px; position: relative; }
+.tl-h-item:first-child .tl-h-line-l { background: transparent; }
+.tl-h-item:last-child .tl-h-line-r { background: transparent; }
+.tl-h-line-l, .tl-h-line-r { height: 2px; background: rgba(25,32,40,0.12); position: absolute; top: 11px; width: 50%; }
+.tl-h-line-l { left: 0; }
+.tl-h-line-r { right: 0; }
+.tl-h-dot-wrap { position: relative; z-index: 2; margin-bottom: 14px; padding-left: 0; }
+.tl-h-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--azul); background: #fff; transition: background 0.3s, transform 0.3s; cursor: pointer; }
+.tl-h-item.is-now .tl-h-dot { background: var(--laranja); border-color: var(--laranja); box-shadow: 0 0 0 6px rgba(251,194,0,0.15); }
+.tl-h-item:not(.is-now):hover .tl-h-dot { background: var(--azul); transform: scale(1.15); }
+.tl-h-year { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--azul); margin-bottom: 6px; }
+.tl-h-item.is-now .tl-h-year { color: var(--laranja); }
+.tl-h-text { padding-right: 24px; }
+.tl-h-title { font-size: 14px; font-weight: 600; color: var(--preto); line-height: 1.3; margin-bottom: 6px; }
+.tl-h-desc { font-size: 12px; font-weight: 300; color: rgba(25,32,40,0.6); line-height: 1.55; }
+
+/* NOVO GRID ECOSSISTEMA */
+.eco-logos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto 80px auto; padding: 0 56px; }
+.eco-logo-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 40px 20px; display: flex; align-items: center; justify-content: center; transition: background 0.3s, border-color 0.3s; }
+.eco-logo-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+.eco-logo-card img { max-width: 140px; max-height: 50px; object-fit: contain; opacity: 0.8; transition: opacity 0.3s; }
+.eco-logo-card:hover img { opacity: 1; }
+@media(max-width:768px) { .eco-logos-grid { grid-template-columns: 1fr; margin-bottom: 60px; } }
+
+/* OVERRIDE NÚMEROS */
+.num-val { font-size: clamp(36px, 4.5vw, 52px) !important; margin-bottom: 8px !important; }
+.num-label { font-size: 14px !important; color: rgba(255,255,255,0.7) !important; white-space: normal !important; max-width: 180px; margin: 0 auto; display: block; }
+
+/* OVERRIDE SÓCIOS — sempre PB, só zoom no hover */
+.socios-grid {
+  max-width: 960px !important;
+  gap: 24px !important;
+}
+.socio-card {
+  aspect-ratio: 3/4 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  width: 100% !important;
+  border-radius: 8px !important;
+}
+/* Borda fina cinza claro sobre a foto (acima de z-index da imagem) */
+.socio-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(200,200,200,0.22);
+  border-radius: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+/* Imagem preenche totalmente o card */
+.socio-card img, .socio-card .socio-img {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0.9 !important;
+  z-index: 1 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform: none !important;
+  filter: grayscale(100%) !important;
+  transition: transform 0.5s ease, filter 0.5s ease !important;
+}
+.socio-card:hover img, .socio-card:hover .socio-img {
+  filter: grayscale(100%) !important;
+  transform: scale(1.03) !important;
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="./Logos_PNG/APENT_Logo-Branco_sem-fundo.png" alt="Apent Holding"></a>
+  <div class="nav-center">
+    <a href="#origem" class="nav-link">Quem Somos</a>
+    <a href="#ecossistema" class="nav-link">Ecossistema</a>
+    <a href="#socios" class="nav-link">Time</a>
+    <a href="#numeros" class="nav-link">Números</a>
+  </div>
+  <a href="mailto:contato@apent.com.br" class="nav-cta">Fale conosco</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas class="hero-video" id="hero-canvas" style="opacity: 0; transition: opacity 1.5s ease; z-index: 0;"></canvas>
+  <video class="hero-video" id="hero-video" autoplay muted playsinline preload="auto" style="transition: opacity 1.5s ease; z-index: 0;">
+    <source src="./hero/hero_bg_optimized.mp4?v=2" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">APENT HOLDING</div>
+    <h1 class="hero-h1">Invista bem,<br><em>viva melhor.</em></h1>
+    <p class="hero-sub">O ecossistema financeiro que conecta tecnologia, dados e assessoria para transformar como você investe.</p>
+    <a href="#ecossistema" class="btn-primary hero-btn">Conheça o ecossistema</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="scroll-label">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+
+
+</section>
+
+<!-- ORIGEM -->
+<section id="origem" style="position:relative; overflow:hidden;">
+  <svg class="svg-onda-tl" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0,50 A 50,50 0 0,0 100,50 Z" fill="#0044A2"/>
+    <path d="M 100,50 A 50,50 0 0,1 200,50 Z" fill="#00C8FF"/>
+  </svg>
+  <svg class="svg-onda-br" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0,50 A 50,50 0 0,0 100,50 Z" fill="#0044A2"/>
+    <path d="M 100,50 A 50,50 0 0,1 200,50 Z" fill="#00C8FF"/>
+    <path d="M 200,50 A 50,50 0 0,0 300,50 Z" fill="#0044A2"/>
+  </svg>
+  <div id="origem-inner">
+    <!-- Coluna esquerda: título -->
+    <div class="reveal">
+      <span class="sec-eyebrow">A NOVA FASE</span>
+      <h2 class="sec-title">Do maior canal de FIIs do Brasil ao ecossistema completo.</h2>
+    </div>
+    <!-- Coluna direita: texto de apoio -->
+    <div class="reveal" style="padding-top:18px">
+      <p class="sec-body" style="margin-top:0">O Clube FII construiu a maior plataforma de cobertura de Fundos Imobiliários do país. A Apent é o próximo passo — uma holding que integra tecnologia, dados, distribuição, consultoria e assessoria de investimentos em uma estrutura única, preparada para capturar valor em toda a cadeia do investidor.</p>
+    </div>
+  </div>
+  <!-- Timeline horizontal — alinhada com título -->
+  <div style="max-width:1200px; margin:0 auto; padding-bottom:72px;">
+    <div class="tl-h-scroll-wrap reveal">
+      <div class="tl-h-track" style="padding: 40px 80px 24px;">
+        <div class="tl-h-item">
+          <div class="tl-h-line-l" style="background:transparent"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2017</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Clube FII nasce</div>
+            <div class="tl-h-desc">A principal plataforma de cobertura de FIIs do Brasil.</div>
+          </div>
+        </div>
+        <div class="tl-h-item">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2019</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Expansão e novos planos</div>
+            <div class="tl-h-desc">Ampliação dos relatórios analíticos.</div>
+          </div>
+        </div>
+        <div class="tl-h-item">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2021</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Tecnologia proprietária</div>
+            <div class="tl-h-desc">Plataformas modernas para crescimento acelerado.</div>
+          </div>
+        </div>
+        <div class="tl-h-item">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2022</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Research proprietário</div>
+            <div class="tl-h-desc">Fundação de Research proprietário.</div>
+          </div>
+        </div>
+        <div class="tl-h-item">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2023</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Diversificação do modelo</div>
+            <div class="tl-h-desc">Novas vertentes B2B e B2C integradas ao ecossistema.</div>
+          </div>
+        </div>
+        <div class="tl-h-item">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2025</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title">Virada estratégica</div>
+            <div class="tl-h-desc">Ampliação da cobertura total do mercado com lançamento da nova plataforma White Label B2B2C.</div>
+          </div>
+        </div>
+        <div class="tl-h-item is-now">
+          <div class="tl-h-line-l"></div>
+          <div class="tl-h-line-r" style="background:transparent"></div>
+          <div class="tl-h-dot-wrap"><div class="tl-h-dot"></div></div>
+          <div class="tl-h-year">2026</div>
+          <div class="tl-h-text">
+            <div class="tl-h-title" style="color:var(--laranja)">Nasce a Apent Holding</div>
+            <div class="tl-h-desc">Tecnologia, assessoria, consultoria e gestão. O ecossistema de serviços financeiros completo — com a aquisição da Autem Investimentos e criação de Gestora proprietária. Mais de 48 mil clientes e cerca de 3,5B sob custódia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ECOSSISTEMA -->
+<section id="ecossistema">
+  <div class="eco-header reveal">
+    <span class="sec-eyebrow">A APENT</span>
+    <h2 class="sec-title" style="color:#fff">Um ecossistema construído para crescer.</h2>
+    <p class="sec-body">Cada frente conectada. Cada especialista no lugar certo. Da tecnologia à alocação — tudo integrado.</p>
+  </div>
+
+  <!-- NOVO GRID DE LOGOS -->
+  <div class="eco-logos-grid reveal">
+    <div class="eco-logo-card">
+      <img src="LogosEcossistema/Autem Logo.png" alt="Autem Investimentos">
+    </div>
+    <div class="eco-logo-card">
+      <img src="LogosEcossistema/Logo-horizontal_clubefii-white.png" alt="Clube FII">
+    </div>
+    <div class="eco-logo-card">
+      <img src="LogosEcossistema/apent tech.png" alt="Apent Tech">
+    </div>
+  </div>
+
+  <div class="eco-blocks">
+    
+    <!-- Bloco 1: Apent Tech -->
+    <div class="eco-block tech" style="position:relative; overflow:hidden;">
+      <div class="eco-block-overlay"></div>
+      <!-- SVG Sol -->
+      <svg class="svg-sol reveal-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 200,50 A 150,150 0 0,0 200,350 Z" fill="#FBC200"/>
+        <g stroke="#00C8FF" stroke-width="6">
+          <line x1="0" y1="80" x2="200" y2="80"/>
+          <line x1="0" y1="105" x2="200" y2="105"/>
+          <line x1="0" y1="130" x2="200" y2="130"/>
+          <line x1="0" y1="155" x2="200" y2="155"/>
+          <line x1="0" y1="180" x2="200" y2="180"/>
+          <line x1="0" y1="205" x2="200" y2="205"/>
+          <line x1="0" y1="230" x2="200" y2="230"/>
+          <line x1="0" y1="255" x2="200" y2="255"/>
+          <line x1="0" y1="280" x2="200" y2="280"/>
+          <line x1="0" y1="305" x2="200" y2="305"/>
+        </g>
+      </svg>
+      <div class="eco-block-content">
+        
+        <div class="eco-block-info reveal">
+          <div class="eco-block-tag tech"><div class="eco-tag-dot"></div>APENT TECH</div>
+          <h3 class="eco-block-title">Infraestrutura proprietária em escala.</h3>
+          <p class="eco-block-desc" style="margin-bottom:0;">Plataforma tecnológica que conecta conteúdo, comunidade e a distribuição de produtos financeiros, operando tanto para o público final quanto em soluções white-label B2B2C. Mais de 390 mil usuários já passaram pelas plataformas construídas sobre a nossa infraestrutura.</p>
+        </div>
+        
+        <div class="carousel-viewport reveal" style="transition-delay: 0.2s" id="tech-carousel">
+          <div class="carousel-track">
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand tech">Comunidade Mira</h4>
+                <p class="eco-card-desc">Plataforma criada pelo Professor Mira para ajudar pessoas a organizar, acompanhar e planejar seu patrimônio de forma estruturada.</p>
+                <div class="eco-card-stats"><a href="https://comunidademira.com.br" target="_blank" style="color:inherit;text-decoration:underline;">comunidademira.com.br</a></div>
+              </div>
+            </div>
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand tech" style="color:rgba(57,198,254,.75)">Lucro3</h4>
+                <p class="eco-card-desc">Ricardo Natali - Tenha acesso imediato a plataforma que une organização, educação e direção para te ajudar a viver de renda com FIIs.</p>
+                <div class="eco-card-stats"><a href="https://lucro3.com.br" target="_blank" style="color:inherit;text-decoration:underline;">lucro3.com.br</a></div>
+              </div>
+            </div>
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand tech" style="color:rgba(255,255,255,.4)">P3X</h4>
+                <p class="eco-card-desc">Charles Mendlowicz - conecta sua conta da B3 e mostra tudo organizado já na primeira vez que você entra.</p>
+                <div class="eco-card-stats"><a href="https://comunidadep3x.com.br" target="_blank" style="color:inherit;text-decoration:underline;">comunidadep3x.com.br</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots">
+              <div class="carousel-dot active"></div><div class="carousel-dot"></div><div class="carousel-dot"></div>
+            </div>
+            <div class="carousel-arrows">
+              <button class="carousel-arrow prev" disabled>&#8592;</button>
+              <button class="carousel-arrow next">&#8594;</button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <!-- Bloco Clube FII -->
+    <div class="eco-block tech" style="position:relative; overflow:hidden; background: #182028;">
+      <div class="eco-block-content" style="align-items: center;">
+        
+        <div class="eco-block-info reveal">
+          <img src="./LogosEcossistema/Logo-horizontal_clubefii-white.png" alt="Clube FII" style="max-height: 18px; margin-bottom: 24px; opacity: 0.9;">
+          <h3 class="eco-block-title">O maior portal de fundos imobiliários do Brasil.</h3>
+          <p class="eco-block-desc" style="margin-bottom:0;">Opera como cliente white label da Apent Tech. Dados em tempo real, carteiras e inteligência de mercado suportados pela nossa infraestrutura.</p>
+        </div>
+        
+        <div class="reveal" style="transition-delay: 0.2s; display: flex; flex-direction: column; justify-content: center; gap: 40px;">
+          <div>
+            <strong class="clube-num-val" data-target="75" data-prefix="+" data-suffix=" mil" style="font-size: clamp(48px, 5vw, 64px); color: var(--nyhavn); line-height: 1.1; display: block; letter-spacing: -0.03em; font-weight: 500;">0</strong>
+            <span style="font-size: 20px; color: rgba(255,255,255,0.8); font-weight: 300;">carteiras</span>
+          </div>
+          <div>
+            <strong class="clube-num-val" data-target="8.5" data-prefix="+R$ " data-suffix="B" style="font-size: clamp(48px, 5vw, 64px); color: var(--nyhavn); line-height: 1.1; display: block; letter-spacing: -0.03em; font-weight: 500;">0</strong>
+            <span style="font-size: 20px; color: rgba(255,255,255,0.8); font-weight: 300;">registrados em FIIs</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <!-- Bloco 2: Apent Investimentos -->
+    <div class="eco-block asses">
+      <div class="eco-block-overlay"></div>
+      <div class="eco-block-content">
+        
+        <div class="eco-block-info reveal">
+          <div class="eco-block-tag asses"><div class="eco-tag-dot"></div>APENT INVESTIMENTOS</div>
+          <h3 class="eco-block-title">O melhor do mercado, acessível para você.</h3>
+          <p class="eco-block-desc" style="margin-bottom:0;">Curadoria isenta e independente, garantindo que nossos clientes tenham acesso aos melhores ativos do mercado, com foco em resultados reais e preservação de patrimônio.</p>
+        </div>
+        
+        <div class="carousel-viewport reveal mirrored" style="transition-delay: 0.2s" id="asses-carousel">
+          <div class="carousel-track">
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand asses">Autem Investimentos</h4>
+                <p class="eco-card-desc">Assessoria que democratiza o acesso a ativos de alta qualidade. Relatórios exclusivos e atendimento contínuo — para investidores que exigem mais do que as prateleiras genéricas.</p>
+                <div class="eco-card-stats"><strong>R$&nbsp;3,2B</strong> sob custódia &nbsp;·&nbsp; <strong>48 mil+</strong> clientes</div>
+              </div>
+            </div>
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand asses" style="color:rgba(255,163,54,.75)">Consultoria & Gestão</h4>
+                <p class="eco-card-desc">Alocação inteligente e serviços especializados para alta renda e clientes institucionais. Estratégias exclusivas e uma gestão de portfólio verdadeiramente alinhada com o cliente.</p>
+                <div class="eco-card-stats"><strong>Gestão patrimonial</strong> sob medida</div>
+              </div>
+            </div>
+            <div class="carousel-card-wrap">
+              <div class="eco-glass-card">
+                <h4 class="eco-card-brand asses" style="color:rgba(255,255,255,.4)">Wealth Management</h4>
+                <p class="eco-card-desc">Proteção de patrimônio, sucessão e estruturas offshore para garantir que o legado da sua família perpasse gerações com eficiência tributária e jurídica.</p>
+                <div class="eco-card-stats"><strong>Soluções exclusivas</strong> globais</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-dots">
+              <div class="carousel-dot active"></div><div class="carousel-dot"></div><div class="carousel-dot"></div>
+            </div>
+            <div class="carousel-arrows">
+              <button class="carousel-arrow prev" disabled>&#8592;</button>
+              <button class="carousel-arrow next">&#8594;</button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+
+<!-- NÚMEROS -->
+<section id="numeros" style="position:relative; overflow:hidden;">
+  <!-- SVG Equilíbrio -->
+  <svg class="svg-equilibrio" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 20,150 A 80,80 0 0,0 180,150 Z" fill="#0044A2"/>
+    <circle cx="100" cy="110" r="40" fill="#0044A2"/>
+  </svg>
+  <div class="num-inner">
+    <div class="num-item"><span class="num-val" data-target="3.3" data-prefix="R$&nbsp;" data-suffix=" BI">R$&nbsp;3,3 BI</span><span class="num-label">Sob custódia (AuC) · Autem</span></div>
+    <div class="num-divider"></div>
+    <div class="num-item"><span class="num-val" data-target="50" data-prefix="~" data-suffix=" mil">~50 mil</span><span class="num-label">Clientes assessorados · Autem</span></div>
+    <div class="num-divider"></div>
+    <div class="num-item"><span class="num-val" data-target="10" data-prefix="+" data-suffix=" BI">+10 BI</span><span class="num-label">Registrado em FIIs · Clube FII</span></div>
+    <div class="num-divider"></div>
+    <div class="num-item"><span class="num-val" data-target="3" data-prefix="+R$&nbsp;" data-suffix=" BI">+R$&nbsp;3 BI</span><span class="num-label">Carteiras integradas à B3 · Clube FII</span></div>
+    <div class="num-divider"></div>
+    <div class="num-item"><span class="num-val" data-target="375" data-prefix="+" data-suffix=" mil">+375 mil</span><span class="num-label">Usuários cadastrados · Clube FII</span></div>
+  </div>
+</section>
+
+<!-- SÓCIOS -->
+<section id="socios" style="position:relative; overflow:hidden;">
+  <!-- SVG Constância Cantos -->
+  <svg class="svg-constancia-tr" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#FFB188">
+      <path d="M 50,20 A 80,80 0 0,1 50,180 Z"/>
+      <path d="M 150,20 A 80,80 0 0,1 150,180 Z"/>
+      <circle cx="310" cy="100" r="80"/>
+    </g>
+  </svg>
+  <svg class="svg-constancia-bl" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#FFB188">
+      <path d="M 50,20 A 80,80 0 0,1 50,180 Z"/>
+      <path d="M 150,20 A 80,80 0 0,1 150,180 Z"/>
+      <circle cx="310" cy="100" r="80"/>
+    </g>
+  </svg>
+  <div class="socios-header reveal">
+    <span class="sec-eyebrow">O TIME</span>
+    <h2 class="sec-title">Quem está por trás da Apent.</h2>
+    <p style="max-width:400px;margin:12px auto 0;font-size:16px;font-weight:300;line-height:1.6">Experiência que constrói convicção.</p>
+  </div>
+  <div class="socios-grid reveal" style="transition-delay:0.2s">
+    <!-- 1. Felipe Guinle -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/FelipeGuinle.jpeg" alt="Felipe Guinle" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Felipe Guinle</h4>
+        <span class="socio-cargo">Co-fundador &amp; CEO</span>
+      </div>
+    </div>
+    <!-- 2. Celson -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/Celson.jpeg" alt="Celson Plácido" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Celson Plácido</h4>
+        <span class="socio-cargo">Sócio &amp; CIO</span>
+      </div>
+    </div>
+    <!-- 3. Vinicius Almeida -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/ViniciusAlmeida.jpeg" alt="Vinícius Almeida" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Vinícius Almeida</h4>
+        <span class="socio-cargo">Sócio &amp; CMO</span>
+      </div>
+    </div>
+    <!-- 4. Rodrigo Cardoso -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/RodrigoCardoso.jpeg" alt="Rodrigo Cardoso" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Rodrigo Cardoso</h4>
+        <span class="socio-cargo">Sócio e Fundador do Clube FII</span>
+      </div>
+    </div>
+    <!-- 5. Maycon Brito -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/MayconBrito.jpeg" alt="Maycon Brito" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Maycon Brito</h4>
+        <span class="socio-cargo">Sócio &amp; CTO</span>
+      </div>
+    </div>
+    <!-- 6. Morais Jr. -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/MoraisJr.jpeg" alt="Morais Jr." class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Morais Jr.</h4>
+        <span class="socio-cargo">Sócio &amp; CPO</span>
+      </div>
+    </div>
+    <!-- 7. Danilo Barbosa -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/DaniloBarbosa.jpeg" alt="Danilo Barbosa" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Danilo Barbosa</h4>
+        <span class="socio-cargo">Sócio &amp; Head de Research</span>
+      </div>
+    </div>
+    <!-- 8. Felipe Ribeiro -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/FelipeRibeiro.jpeg" alt="Felipe Ribeiro" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Felipe Ribeiro</h4>
+        <span class="socio-cargo">Sócio &amp; Head de Investimentos &amp; Alocação</span>
+      </div>
+    </div>
+    <!-- 9. Thiago Otuki -->
+    <div class="socio-card" onclick="openSocioModal(this)">
+      <img src="./team-photos/ThiagoOtuki.jpeg" alt="Thiago Otuki" class="socio-img">
+      <div class="socio-info">
+        <h4 class="socio-name">Thiago Otuki</h4>
+        <span class="socio-cargo">Sócio &amp; Head B2B</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + FOOTER -->
+<section id="cta-footer" style="background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:rgba(24,32,40,0.88); z-index:1;"></div>
+  <div class="cta-deco" style="z-index:2"></div>
+  <div class="cta-deco-half" style="z-index:2"></div>
+  <!-- SVG Sol CTA -->
+  <svg class="svg-cta-sol" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="z-index:2">
+    <defs>
+      <mask id="cta-sol-mask">
+        <circle cx="200" cy="200" r="180" fill="white"/>
+        <g stroke="black" stroke-width="12">
+          <line x1="20" y1="110" x2="380" y2="110"/>
+          <line x1="20" y1="130" x2="380" y2="130"/>
+          <line x1="20" y1="150" x2="380" y2="150"/>
+          <line x1="20" y1="170" x2="380" y2="170"/>
+          <line x1="20" y1="190" x2="380" y2="190"/>
+        </g>
+      </mask>
+    </defs>
+    <rect width="400" height="400" fill="#FBC200" mask="url(#cta-sol-mask)"/>
+  </svg>
+  <div class="cta-main" style="grid-template-columns:1fr; text-align:center; padding:120px 56px 80px; max-width:800px; display:flex; flex-direction:column; align-items:center;">
+    <div class="cta-left reveal" style="position:relative; z-index:3; display:flex; flex-direction:column; align-items:center;">
+      <span class="sec-eyebrow" style="margin-bottom:24px;">PRONTO PARA O PRÓXIMO PASSO?</span>
+      <h2 class="cta-title">Transforme a gestão do seu patrimônio com a Apent.</h2>
+      <p class="cta-sub" style="margin: 0 auto 44px auto; max-width: 500px;">Conectamos você à inteligência certa para cada etapa da sua jornada. Dados, plataforma e assessoria — tudo em um ecossistema.</p>
+      <a href="mailto:contato@apent.com.br" class="btn-primary" style="font-size: 16px; padding: 20px 48px;">Fale conosco</a>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="footer-copy">© 2026 Apent Holding®. Todos os direitos reservados.</span>
+    <div class="footer-links"><a href="politica-privacidade-apent.html">Política de Privacidade</a><a href="politica-privacidade-apent.html">Termos de Uso</a></div>
+  </div>
+</section>
+
+<!-- MODAL SÓCIOS -->
+<div class="modal-backdrop" id="socio-modal" onclick="if(event.target===this) closeSocioModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeSocioModal()">×</button>
+    <div class="modal-img" id="modal-img-container">
+      <div class="modal-img-placeholder" id="modal-initials"></div>
+    </div>
+    <div class="modal-content">
+      <h4 class="modal-name" id="modal-name"></h4>
+      <span class="modal-cargo" id="modal-cargo"></span>
+      <p class="modal-bio" id="modal-bio"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PROGRESS */
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  document.getElementById('progress').style.width=(el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';
+});
+
+/* NAV */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>80);
+});
+
+/* IO GERAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-svg,.num-item').forEach((el,i)=>{
+  if(!el.style.transitionDelay) el.style.transitionDelay=(i*.06)+'s';
+  io.observe(el);
+});
+
+/* SÓCIOS IO — delay separado para não acumular com o reveal global */
+const socioIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');socioIO.unobserve(e.target)}});
+},{threshold:.05, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.socio-card:not(.placeholder)').forEach((el,i)=>{
+  el.style.transitionDelay=(i%3)*0.1+'s';
+  socioIO.observe(el);
+});
+
+/* TIMELINE */
+const tlIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.3});
+document.querySelectorAll('.tl-item').forEach((el,i)=>{el.style.transitionDelay=(i*.15)+'s';tlIO.observe(el)});
+
+/* TIMELINE HORIZONTAL — sem JS necessário */
+
+/* SÓCIOS MODAL */
+function openSocioModal(card) {
+  if (card.classList.contains('placeholder')) return;
+  const name = card.querySelector('.socio-name').innerText;
+  const cargo = card.querySelector('.socio-cargo').innerText;
+  const bio = card.querySelector('.socio-bio').innerText;
+  
+  const initialsEl = card.querySelector('.socio-mock-initials');
+  const imgEl = card.querySelector('.socio-img');
+  
+  if (imgEl) {
+    document.getElementById('modal-img-container').innerHTML = `<img src="${imgEl.src}" alt="${name}" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;">`;
+  } else if (initialsEl) {
+    document.getElementById('modal-img-container').innerHTML = `<div class="modal-img-placeholder" id="modal-initials">${initialsEl.innerText}</div>`;
+  }
+  
+  document.getElementById('modal-name').innerText = name;
+  document.getElementById('modal-cargo').innerText = cargo;
+  document.getElementById('modal-bio').innerText = bio;
+  
+  document.getElementById('socio-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeSocioModal() {
+  document.getElementById('socio-modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+/* CARROSSEL DRAG & NAV */
+function initCarousel(carouselId) {
+  const container = document.getElementById(carouselId);
+  if (!container) return;
+  const track = container.querySelector('.carousel-track');
+  const cards = container.querySelectorAll('.carousel-card-wrap');
+  const dots = container.querySelectorAll('.carousel-dot');
+  const btnPrev = container.querySelector('.carousel-arrow.prev');
+  const btnNext = container.querySelector('.carousel-arrow.next');
+  
+  const isMirrored = container.classList.contains('mirrored');
+  const dirMultiplier = isMirrored ? 1 : -1;
+  
+  let currentIndex = 0;
+  let startX = 0;
+  let currentTranslate = 0;
+  let prevTranslate = 0;
+  let isDragging = false;
+
+  function update() {
+    const cardWidth = cards[0].offsetWidth + 16; // width + gap
+    const maxIndex = cards.length - 1;
+    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+    
+    currentTranslate = currentIndex * cardWidth * dirMultiplier;
+    prevTranslate = currentTranslate;
+    track.style.transform = `translateX(${currentTranslate}px)`;
+    
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === maxIndex;
+  }
+
+  btnPrev.addEventListener('click', () => { currentIndex--; update(); });
+  btnNext.addEventListener('click', () => { currentIndex++; update(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { currentIndex = i; update(); }));
+
+  // Touch/Drag
+  track.addEventListener('touchstart', touchStart, {passive: true});
+  track.addEventListener('touchend', touchEnd);
+  track.addEventListener('touchmove', touchMove, {passive: true});
+  track.addEventListener('mousedown', touchStart);
+  track.addEventListener('mouseup', touchEnd);
+  track.addEventListener('mouseleave', () => { if(isDragging) touchEnd() });
+  track.addEventListener('mousemove', touchMove);
+
+  function touchStart(e) {
+    isDragging = true;
+    startX = getPositionX(e);
+    track.style.transition = 'none';
+  }
+  function touchMove(e) {
+    if (!isDragging) return;
+    const currentPosition = getPositionX(e);
+    currentTranslate = prevTranslate + currentPosition - startX;
+    track.style.transform = `translateX(${currentTranslate}px)`;
+  }
+  function touchEnd() {
+    isDragging = false;
+    track.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    const movedBy = currentTranslate - prevTranslate;
+    
+    if (isMirrored) {
+      if (movedBy > 50 && currentIndex < cards.length - 1) currentIndex++;
+      else if (movedBy < -50 && currentIndex > 0) currentIndex--;
+    } else {
+      if (movedBy < -50 && currentIndex < cards.length - 1) currentIndex++;
+      else if (movedBy > 50 && currentIndex > 0) currentIndex--;
+    }
+    update();
+  }
+  function getPositionX(e) {
+    return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+  }
+  
+  window.addEventListener('resize', update);
+  setTimeout(update, 100);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initCarousel('tech-carousel');
+  initCarousel('asses-carousel');
+});
+
+/* COUNTER */
+function countTo(el,target,prefix,suffix,dur){
+  const start=performance.now();
+  const isFloat=String(target).includes('.');
+  const num=parseFloat(target);
+  function tick(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=isFloat?(num*ease).toFixed(1):Math.round(num*ease);
+    el.innerHTML=(prefix||'')+val+(suffix||'');
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const numIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.num-item').forEach((item,i)=>{
+        item.classList.add('visible');
+        const v=item.querySelector('.num-val');
+        if(v&&v.dataset.target) setTimeout(()=>countTo(v,v.dataset.target,v.dataset.prefix,v.dataset.suffix,1300),i*100);
+      });
+      numIO.disconnect();
+    }
+  });
+},{threshold:.4});
+numIO.observe(document.getElementById('numeros'));
+
+const clubeNumIO = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      const v = e.target;
+      if (v && v.dataset.target) setTimeout(() => countTo(v, v.dataset.target, v.dataset.prefix, v.dataset.suffix, 1300), i * 150);
+      clubeNumIO.unobserve(v);
+    }
+  });
+}, {threshold: .2});
+document.querySelectorAll('.clube-num-val').forEach(el => clubeNumIO.observe(el));
+
+/* HERO VIDEO FREEZE ON END */
+document.addEventListener("DOMContentLoaded", () => {
+  const video = document.getElementById('hero-video');
+  const canvas = document.getElementById('hero-canvas');
+  if(video && canvas) {
+    video.addEventListener('timeupdate', function onTimeUpdate() {
+      if (video.currentTime >= 5.0) {
+        video.removeEventListener('timeupdate', onTimeUpdate);
+        video.pause();
+        const ctx = canvas.getContext('2d');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.style.opacity = '1';
+        video.style.opacity = '0';
+      }
+    });
+  }
+});
+
+/* EQUALIZE HEIGHTS (Removido) */
+</script>
+</body>
+</html>
